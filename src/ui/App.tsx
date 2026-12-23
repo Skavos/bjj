@@ -51,7 +51,7 @@ class SafetyNet extends Component<{ children: ReactNode }, { broken: boolean }> 
 export function App() {
   const { ready, unsaved } = useData();
   useEffect(() => {
-    // Coming back: a second window or Tresor may have written in the meantime.
+    // Coming back: a second window or the backup may have written in the meantime.
     const again = () => document.visibilityState === 'visible' && !store.get().unsaved && void store.load();
     document.addEventListener('visibilitychange', again);
     return () => document.removeEventListener('visibilitychange', again);

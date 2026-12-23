@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react';
 import { ChevronRight, Settings as Gear } from 'lucide-react';
+import { cloudCares } from '../../core/cloud';
 import { spot } from '../../core/spots';
 import { focusIsRipe, focusStats, lastNote, suggestion } from '../../core/stats';
 import type { Focus, Training } from '../../core/types';
 import { answersAt, backupIsDue, keepFocus, quietBackup, startFocus } from '../../db/actions';
 import { settingsOf } from '../../db/store';
+import { CloudSign } from '../CloudSign';
+import { useCloud } from '../cloudSync';
 import { bigName, FocusTag, Foot, Hero, IfThen, Section } from '../parts';
 import { useNow, useTrainings } from '../hooks';
 import { go } from '../router';
@@ -15,7 +18,12 @@ import { DEMO } from '../env';
 export function Home() {
   const { data, ordered, focus } = useTrainings();
   const note = lastNote(ordered);
-  const gear = <button aria-label="Einstellungen" onClick={() => go('einstellungen')} className="-mr-2 grid size-12 place-items-center"><Gear size={24} aria-hidden /></button>;
+  const gear = (
+    <span className="-mr-2 flex">
+      <CloudSign onOpen={() => go('einstellungen')} className="-mr-1" />
+      <button aria-label="Einstellungen" onClick={() => go('einstellungen')} className="grid size-12 place-items-center"><Gear size={24} aria-hidden /></button>
+    </span>
+  );
   return (
     <>
       <main>
@@ -80,6 +88,7 @@ function NoFocus({ ordered, gear }: { ordered: readonly Training[]; gear: ReactN
 function Hint() {
   const { data, ordered, focus } = useTrainings();
   const now = useNow();
+  const cloud = useCloud();
   const s = focus && focusStats(ordered, focus.id);
   if (focus && s && focusIsRipe(s, focus)) {
     const next = suggestion(ordered, focus.spot);
@@ -90,7 +99,7 @@ function Hint() {
       </Note>
     );
   }
-  if (!DEMO && backupIsDue(data, now)) {
+  if (!DEMO && !cloudCares(cloud) && backupIsDue(data, now)) {
     return (
       <Note title="Sicherung" text={settingsOf(data).lastBackupAt ? 'Die letzte ist über einen Monat her.' : 'Deine Trainings liegen nur auf diesem Handy.'}>
         <button className="outline-btn flex-1" onClick={() => act(quietBackup(data, now), 'Hinweis für 30 Tage ausgeblendet')}>Später</button>

@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './ui/index.css';
 import { App } from './ui/App';
+import { startCloudSync } from './ui/cloudSync';
 import { DEMO } from './ui/env';
 import { sampleData } from './core/sample';
 import { store } from './db/store';
@@ -17,3 +18,6 @@ void (async () => {
   if (DEMO && !trainings.length && !focuses.length && !answers.length && !settings.length) await store.replace(sampleData(new Date()));
 })();
 void navigator.storage?.persist?.();
+
+// The first screen comes first. After that the app saves itself to the own Nextcloud, if Klarheit is connected.
+if (!DEMO) setTimeout(startCloudSync, 1500);

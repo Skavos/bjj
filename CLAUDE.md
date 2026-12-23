@@ -18,7 +18,7 @@ Spricht etwas dagegen: erst kurz und ehrlich sagen und eine Empfehlung geben, da
 2. Kein Pflichtfeld beim Eintragen, keine Rückfrage beim Speichern.
 3. Höchstens **ein** Fokus und höchstens **ein** Hinweis gleichzeitig.
 4. Nichts doppelt erfassen, was Kilo (Belastung, BJJ-Tage), Klarheit (Termine) oder Recall (Lernkarten) schon macht.
-5. Keine fremden Server, kein Tracking. Die CSP in `vite.config.ts` nicht lockern.
+5. Keine fremden Server, kein Tracking. Die CSP in `vite.config.ts` nicht lockern. Einzige Ausnahme, vom Nutzer gewünscht: die Sicherung in die eigene Nextcloud. Sie sendet nicht BJJ, sondern Klarheits eingebettete Seite (`cloudSync.ts`), nur in eine Richtung.
 6. Kein medizinischer Rat und keine Ampel zur Trainingsbereitschaft.
 7. Keine Namen von Trainern, Partnern oder Vereinen in Repo, Tests oder Beispieldaten.
 
@@ -41,6 +41,6 @@ Spricht etwas dagegen: erst kurz und ehrlich sagen und eine Empfehlung geben, da
 - `src/core` reine Logik ohne React (Tests Pflicht) · `src/db` Speicher · `src/ui` Oberfläche.
 - Alle Daten liegen im Arbeitsspeicher (`Store`), jede Änderung geht über `apply(ops)` und liefert ihr Rückgängig. Erst schreiben, dann anzeigen.
 - Der Trainingstag beginnt um 4:00. Tage sind lokale `YYYY-MM-DD`-Strings.
-- `APP_NAME` ist der einzige Ort für den Namen. `DB_NAME` und `FORMAT` nie ändern, Tresor liest sie. Neue Tabellen auch in Tresor (`src/core/apps.ts`) eintragen. Schema nur über neue `version()`, nie destruktiv.
+- `APP_NAME` ist der einzige Ort für den Namen. `DB_NAME` und `FORMAT` nie ändern, Klarheit liest sie (`src/utils/apps.js` dort). Neue Tabellen nimmt es von selbst mit. Schema nur über neue `version()`, nie destruktiv.
 - Die Reihenfolge der Nähte (`cloth.ts`) nie ändern, sonst sehen alte Stoffe anders aus.
 - Vor jedem Commit: `npm test`, `npm run build`, Verbote geprüft.

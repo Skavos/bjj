@@ -16,6 +16,7 @@ Blauer Stoff, weißer Faden, schwarzer Gürtel, dazu Bilder der Positionen. Leit
 | Linie | Textfeld | |
 | Gelb | der Fokus | nie Schmuck, nie Warnung |
 | Balken | Anteil an den letzten Trainings | |
+| Wolke mit Haken, Pfeile im Kreis, durchgestrichene Wolke | in Nextcloud gesichert, sichert gerade, offline oder klappt nicht | nur neben dem Zahnrad |
 | Flacher Gürtel, kommt vom linken Rand, mit Streifen | dein echter Gürtel | kein Text darauf, damit er nicht wie der Knopf aussieht |
 
 ## Zeichnungen

@@ -7,7 +7,7 @@ class AppDB extends Dexie {
   constructor(name: string) {
     // „Saved“ means: on the storage, not just on its way there.
     super(name, { chromeTransactionDurability: 'strict' });
-    // Schema changes: add a new version(), never edit an old one, never drop data. New tables also belong into Tresor.
+    // Schema changes: add a new version(), never edit an old one, never drop data. Klarheit's backup takes new tables along by itself.
     this.version(1).stores({ trainings: 'id, day', focuses: 'id', answers: 'id, spot', settings: 'id' });
   }
 }

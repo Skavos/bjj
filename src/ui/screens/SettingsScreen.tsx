@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { APP_NAME, DB_NAME } from '../../config';
 import { readBackup, writeBackup } from '../../core/backup';
+import { cloudText } from '../../core/cloud';
+import { useCloud } from '../cloudSync';
 import { sampleData } from '../../core/sample';
 import { dayKey, trainingDay, when } from '../../core/time';
 import { settingsOf, store } from '../../db/store';
@@ -18,6 +20,7 @@ export function SettingsScreen() {
   const [theme, pick] = useState(getTheme);
   const file = useRef<HTMLInputElement>(null);
   const last = settingsOf(data).lastBackupAt;
+  const cloud = useCloud();
 
   const save = () => {
     const at = new Date();
@@ -59,7 +62,7 @@ export function SettingsScreen() {
         </Section>
       ) : (
         <Section title="Sicherung">
-          <p>{last ? `Zuletzt gesichert: ${when(trainingDay(new Date(last)), trainingDay(now))}.` : 'Noch nie gesichert.'} Die Daten liegen nur auf diesem Handy.</p>
+          <p>{cloud.at === undefined && (last ? `Zuletzt gesichert: ${when(trainingDay(new Date(last)), trainingDay(now))}. ` : 'Noch nie gesichert. ')}{cloudText(cloud, APP_NAME, 'Die Daten liegen nur auf diesem Handy.', now)}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
             <button className="outline-btn" onClick={save}>Sicherung speichern</button>
             <button className="text-btn" onClick={() => file.current?.click()}>Sicherung laden</button>
