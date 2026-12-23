@@ -1,4 +1,4 @@
-# CLAUDE.md – BJJ-App (Name noch offen)
+# CLAUDE.md – BJJ
 
 Persönliche BJJ-App (Android-PWA, GitHub Pages) für **einen** Nutzer, etwa zwei Trainings pro Woche. UI deutsch, Code und Kommentare englisch, Commits deutsch.
 

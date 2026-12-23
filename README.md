@@ -1,6 +1,6 @@
-# BJJ-App
+# BJJ
 
-Kurzes Trainingstagebuch für Brazilian Jiu-Jitsu, für **einen** Nutzer. Läuft als PWA komplett offline, die Daten liegen nur auf dem Handy. „BJJ“ steht dort, bis der Name feststeht: Er wird nur in `src/config.ts` (`APP_NAME`) geändert, Datenbank und Sicherung heißen immer `bjj`.
+Kurzes Trainingstagebuch für Brazilian Jiu-Jitsu, für **einen** Nutzer. Läuft als PWA komplett offline, die Daten liegen nur auf dem Handy. Soll sie einmal anders heißen, reicht `APP_NAME` in `src/config.ts`. Datenbank und Sicherung heißen immer `bjj`.
 
 **Wozu:** Von Training zu Training geht verloren, woran man gerade arbeitet. Die App hält genau das fest: eine Position als Fokus, ein kleiner Plan dazu, und nach einigen Wochen sieht man, wo man immer wieder festhängt.
 
