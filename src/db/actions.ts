@@ -1,7 +1,7 @@
 import type { SpotId } from '../core/spots';
 import { currentFocus, focusOn, focusStats, inOrder } from '../core/stats';
 import { trainingDay } from '../core/time';
-import type { Answer, Data, Draft, Focus, Training } from '../core/types';
+import type { Answer, Belt, Data, Draft, Focus, Training } from '../core/types';
 import { settingsOf, type Op } from './store';
 
 /** Every action as plain changes, without touching anything: testable, and undo comes for free. */
@@ -67,6 +67,8 @@ export function saveAnswer(a: Partial<Answer> & Pick<Answer, 'spot' | 'when' | '
   return [{ t: 'answers', put: { id: a.id ?? newId(), spot: a.spot, when, then, createdAt: a.createdAt ?? now.getTime() } }];
 }
 export const answersAt = (data: Data, spot: SpotId): Answer[] => data.answers.filter((a) => a.spot === spot).sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id));
+
+export const saveBelt = (data: Data, belt: Belt): Op[] => [{ t: 'settings', put: { ...settingsOf(data), belt } }];
 
 const DAY = 86_400_000;
 /** Once a month, and only when there is something to lose. */

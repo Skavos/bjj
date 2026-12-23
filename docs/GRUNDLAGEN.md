@@ -20,6 +20,16 @@ Ausgangspunkt war ein eigener Bericht mit Studien. Maßgeblich waren im Zweifel 
 | Native App, SQLite, Gesundheitsdaten | Die anderen Apps laufen als PWA mit IndexedDB, das reicht hier. |
 | Verletzungen auf einer Körperkarte | Sinnvoll denkbar (in einer Umfrage etwa 5,5 Verletzungen je 1000 Trainingsstunden, am häufigsten das Knie, [Quelle](https://pmc.ncbi.nlm.nih.gov/articles/PMC8721390)), aber erst, wenn du es vermisst. |
 
+## Gürtel: was bekannt ist
+Stand Dezember 2026. Die Zahlen stammen aus Suchtreffern zu diesen Seiten, die Seiten selbst ließen sich nicht öffnen.
+- **Wer entscheidet:** der Trainer. Einheitliche Kriterien gibt es nicht. Eine Studie, die sie prüft, habe ich nicht gefunden. Eine kleine Studie mit 13 Leuten weist darauf hin, dass Gürtel, Erfahrung und Können auseinanderliegen können ([Quelle](https://pmc.ncbi.nlm.nih.gov/articles/PMC9866903)).
+- **Mindestzeiten der IBJJF:** vom Weiß- zum Blaugurt keine, nur ab 16 Jahren. Danach 2 Jahre Blau, 1,5 Jahre Lila, 1 Jahr Braun ([Quelle](https://ibjjf.com/news/ibjjf-minimum-graduation-period-update)).
+- **Im Schnitt:** Umfrage von Gold BJJ mit 1.948 Leuten: 2,3 Jahre Weiß, 3,3 Blau, 3,4 Lila, 4,4 Braun ([Bericht](https://bjjdoc.com/?p=16441), [Umfrage](https://goldbjj.com/blogs/roll/statistics)). Eigene Angaben, und wer aufgehört hat, fehlt vermutlich.
+- **Streifen:** Für Erwachsene legt sie jeder Trainer selbst fest, manche Schulen vergeben keine ([Quelle](https://afbjj.com/graduation-system)). Blogs nennen beim Weißgurt meist 4 bis 6 Monate je Streifen ([Beispiel](https://bjjfanatics.com/blogs/news/bjj-white-belt-stripes)). Die App teilt die Zeit am Gürtel in fünf gleiche Schritte: 6 Monate Weiß, 8 Blau, 8 Lila, 11 Braun. Eine Rechnung, keine Messung.
+- **Worauf Trainer oft achten:** übliche Listen von Schulen, am häufigsten das Herauskommen aus Side Control, Mount und Rücken ([Beispiel](https://graciebarra.com/gb-news/ready-for-your-blue-belt), [Beispiel](https://bjjfanatics.com/blogs/news/blue-belt-bjj-requirements)). Erfahrungswissen, keine Forschung.
+
+**In der App:** Farbe, Streifen, Trainings seit dem letzten Streifen. Dazu je nach Gürtel der nächste Streifen, der nächste Gürtel und der Weg bis Schwarz, als Schnitt zum Vergleich. Kein Datum und kein Prozentwert, weil niemand außer dem Trainer das weiß und eine falsche Zahl nur enttäuscht.
+
 ## Eigene Annahmen, nicht belegt
 - Acht Trainings pro Fokus, dreimal geklappt: gesetzt, nicht gemessen.
 - Dass ein kurzes Tagebuch im BJJ besser macht, ist nicht gut belegt. Vergleichbare Studien sind klein und ohne Kontrollgruppe.

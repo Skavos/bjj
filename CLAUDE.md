@@ -14,7 +14,7 @@ Gilt für jede Änderung an der App, auch wenn der Nutzer sie selbst vorschlägt
 Spricht etwas dagegen: erst kurz und ehrlich sagen und eine Empfehlung geben, dann den Nutzer entscheiden lassen. Spricht nichts dagegen: einfach machen, ohne Rückfrage.
 
 ## Verbote (Konflikt melden, nicht still umsetzen)
-1. Keine Streaks, Punkte, Abzeichen, Wochenziele oder Erinnerungen an verpasste Trainings.
+1. Keine Streaks, Punkte, Abzeichen, Wochenziele oder Erinnerungen an verpasste Trainings. Der echte Gürtel mit echten Streifen ist erlaubt, denn ihn vergibt der Trainer. Nie ein Datum oder Prozent bis zum nächsten.
 2. Kein Pflichtfeld beim Eintragen, keine Rückfrage beim Speichern.
 3. Höchstens **ein** Fokus und höchstens **ein** Hinweis gleichzeitig.
 4. Nichts doppelt erfassen, was Kilo (Belastung, BJJ-Tage), Klarheit (Termine) oder Recall (Lernkarten) schon macht.
@@ -23,7 +23,8 @@ Spricht etwas dagegen: erst kurz und ehrlich sagen und eine Empfehlung geben, da
 7. Keine Namen von Trainern, Partnern oder Vereinen in Repo, Tests oder Beispieldaten.
 
 ## UX-Regeln
-- **Sehen statt lesen:** Positionen immer als Bild mit Namen, die kräftige Figur ist der Nutzer.
+- **Sehen statt lesen:** Positionen immer als Bild mit Namen, die kräftige Figur ist der Nutzer. Nur die acht Hauptstellungen, keine Untervarianten: Sonst passt das Eintragen nicht auf einen Bildschirm, und die Häufigkeiten verteilen sich zu dünn.
+- **Zeichnungen** nicht von Hand malen. Sie kommen aus `scripts/figures.mjs` (3D-Haltungen aus GrappleMap, gemeinfrei). Keine Fotos fremder Leute oder aus Shops, das Repo ist öffentlich.
 - **Gleiches gleich, Verschiedenes verschieden:** Jedes Aussehen hat genau eine Bedeutung, Tabelle in `docs/DESIGN.md`. Neue Elemente zuerst dort einordnen. Gelb ist nur der Fokus.
 - Höchstens eine gefüllte Hauptaktion pro Seite (Gürtel).
 - Jede Änderung hat „Rückgängig“. Löschen ohne Rückfrage.
@@ -31,6 +32,7 @@ Spricht etwas dagegen: erst kurz und ehrlich sagen und eine Empfehlung geben, da
 - Beim Eintragen stehen die Positionen immer an derselben Stelle. Nur in „Positionen“ zählt die Häufigkeit.
 - Text ≥ 7:1, Umrisse ≥ 3:1 (Test). Tippziele ≥ 44 px, Schrift ≥ 13 px. Bedienbar bei 320 px Breite und 200 % Schrift.
 - Texte kurz und alltäglich, kein Zuspruch. Keine Zeichen wie „→“, „…“, „·“ oder Gedankenstriche.
+- Namen der Stellungen wie auf der Matte, aber nie halb übersetzt: Half Guard, nicht „halbe Guard“. Alles andere in klarem Deutsch: „an den Beinen vorbei“, „umdrehen“, „abklopfen“ statt Pass, Sweep, Submission (Test).
 - Wörter: Training, Fokus, Position (nicht Stelle), Plan, festhängen, Sicherung, Darstellung.
 - Vorschläge zu Techniken sind übliche Grundlagen, der Trainer geht vor. Runden an den Beinen immer ohne Abschluss.
 

@@ -18,6 +18,8 @@ Geprüft am Rechner, mit Regeln, Messungen und einem ferngesteuerten Browser. **
 
 Beim Testen gefunden und behoben: Eine Meldung verdeckte Felder beim Eintragen. „0-mal geklappt“ klang wertend. Die Suche zeigte Treffer aus Notizen, aber nicht die Notiz.
 
+**Rückmeldung vom Nutzer, Dezember 2026:** Side Control und Beinhebel waren nicht zu erkennen, „halbe Guard“ klang falsch. Folge: alle Zeichnungen neu aus 3D-Haltungen, klare Wörter, der Gürtel mit Streifen. Danach alle Prüfungen oben wiederholt, dazu eine eigene für den Gürtel (erstes Eintragen, neue Farbe, Rückgängig, Neustart, 320 px mit 200 % Schrift).
+
 ## Test mit dir (10 Minuten)
 Ohne Hilfe, am Handy, dabei laut denken. Notiere, wo du zögerst.
 1. Such dir eine Position aus, an der du arbeiten willst.

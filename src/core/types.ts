@@ -44,6 +44,17 @@ export interface Draft extends Omit<Training, 'createdAt'> {
   editing?: true;
 }
 
+export type BeltColor = 'white' | 'blue' | 'purple' | 'brown' | 'black';
+export interface Belt {
+  color: BeltColor;
+  /** 0 to 4 */
+  stripes: number;
+  /** Got this color, for white: started training. */
+  from?: Day;
+  /** Got the last stripe. */
+  since?: Day;
+}
+
 export interface Settings {
   id: 'main';
   lastBackupAt?: number;
@@ -51,6 +62,7 @@ export interface Settings {
   backupQuietUntil?: number;
   /** Half-finished entry, survives Android closing the app. */
   draft?: Draft;
+  belt?: Belt;
 }
 
 export interface Data {

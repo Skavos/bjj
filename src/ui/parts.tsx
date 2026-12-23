@@ -1,7 +1,9 @@
 import { memo, useEffect, useState, type ReactNode } from 'react';
 import { CalendarDays, Check, ChevronLeft, ChevronRight, History, PersonStanding } from 'lucide-react';
 import { COLS, ROWS_, type Line } from '../core/cloth';
+import { trainingsSince } from '../core/belt';
 import { ROWS, sideOf, spot, type SpotId } from '../core/spots';
+import type { Belt, BeltColor, Training } from '../core/types';
 import { Figure } from './Figures';
 import { back, go } from './router';
 
@@ -46,6 +48,20 @@ export const Cloth = memo(function Cloth({ lines, sew = false }: { lines: readon
   );
 });
 
+const DYED: Record<BeltColor, string> = { white: '#f8f7f2', blue: '#2f62cf', purple: '#6d3fa3', brown: '#6b4425', black: '#17181c' };
+/** The end of the real belt: color, bar and stripes. The seams run through, unlike those of the main button. */
+export const BeltStrip = ({ belt, small = false }: { belt: Belt; small?: boolean }) => (
+  <span aria-hidden className={small ? 'belt-strip belt-small' : 'belt-strip'} style={{ backgroundColor: DYED[belt.color] }}>
+    <span className={`belt-bar ${belt.color === 'black' ? 'bg-[#b3202a]' : 'bg-[#17181c]'}`}>
+      {Array.from({ length: belt.stripes }, (_, i) => <span key={i} className="h-full w-[9px] bg-[#f8f7f2]" />)}
+    </span>
+  </span>
+);
+export const sinceStripe = (ordered: readonly Training[], belt: Belt): string | undefined => {
+  const n = trainingsSince(ordered, belt);
+  return n === undefined ? undefined : `${n} ${n === 1 ? 'Training' : 'Trainings'} seit dem letzten Streifen`;
+};
+
 /** Yellow, wherever the focus is meant. */
 export const FocusTag = ({ children = 'Fokus' }: { children?: ReactNode }) => (
   <span className="inline-block rounded-[3px] bg-focus px-2 py-0.5 text-sm font-bold text-on-focus">{children}</span>
@@ -79,7 +95,7 @@ export function Tiles({ marked, onTap }: { marked: readonly SpotId[]; onTap: (s:
       <button key={id} type="button" aria-label={spot(id).name} aria-pressed={on} onClick={() => onTap(id)} className={`pick @container ${wide ? 'col-span-2' : ''}`}>
         <span className="flex flex-col items-center justify-center gap-x-2 py-1 @min-[7.5rem]:flex-row">
           <Figure at={id} className="w-[62px] shrink-0" />
-          {!wide && <span className="text-sm leading-tight">{sideOf(id)}</span>}
+          {!wide && <span className="text-[min(0.875rem,5.4vw)] leading-tight">{sideOf(id)}</span>}
         </span>
         {on && <Tick />}
       </button>
@@ -100,15 +116,17 @@ export function Tiles({ marked, onTap }: { marked: readonly SpotId[]; onTap: (s:
 const Tick = () => <Check aria-hidden size={15} strokeWidth={3.5} className="absolute right-1 top-1" />;
 
 /** Pick one, tap again to take it back. */
-export function Choice<T extends string>({ label, of, value, onPick }: { label: string; of: readonly (readonly [T, string])[]; value: T | undefined; onPick: (v: T) => void }) {
+export function Choice<T extends string>({ label, of, value, onPick, five = false }: { five?: boolean; label: string; of: readonly (readonly [T, string])[]; value: T | undefined; onPick: (v: T) => void }) {
   return (
-    <div role="group" aria-label={label} className="grid grid-cols-[repeat(auto-fit,minmax(min(5.5rem,100%),1fr))] gap-1.5">
-      {of.map(([v, text]) => (
-        <button key={v} type="button" aria-pressed={value === v} onClick={() => onPick(v)} className="pick px-1 text-[0.9375rem] leading-tight">
-          {text}
-          {value === v && <Tick />}
-        </button>
-      ))}
+    <div role="group" aria-label={label} className="@container">
+      <div className={`grid grid-cols-[repeat(auto-fit,minmax(min(5.5rem,100%),1fr))] gap-1.5 ${five ? '@min-[23rem]:grid-cols-5' : ''}`}>
+        {of.map(([v, text]) => (
+          <button key={v} type="button" aria-pressed={value === v} onClick={() => onPick(v)} className="pick px-1 text-[0.9375rem] leading-tight">
+            {text}
+            {value === v && <Tick />}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

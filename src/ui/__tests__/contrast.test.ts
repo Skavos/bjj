@@ -18,7 +18,9 @@ describe.each([['hell', light!], ['dunkel', dark!]])('Kontrast %s', (_, t) => {
   pairs(7, [['ink', 'bg'], ['ink', 'tile'], ['muted', 'bg'], ['bg', 'ink'], ['on-cloth', 'cloth'], ['on-focus', 'focus']]);
   pairs(4.5, [['on-cloth-2', 'cloth']]);
   // Shapes: both people must be seen, and which one is me without any colour vision.
-  pairs(3, [['me', 'tile'], ['me', 'bg'], ['other', 'tile'], ['other', 'bg'], ['other-cloth', 'cloth'], ['focus', 'cloth'], ['line-strong', 'bg']]);
-  pairs(2.3, [['me', 'other'], ['on-cloth', 'other-cloth']]);
+  pairs(3, [['me', 'tile'], ['me-2', 'tile'], ['me-2', 'bg'], ['on-cloth-3', 'cloth'], ['me', 'bg'], ['other', 'tile'], ['other', 'bg'], ['other-cloth', 'cloth'], ['focus', 'cloth'], ['line-strong', 'bg']]);
+  pairs(2.3, [['me', 'other'], ['on-cloth', 'other-cloth'], ['other-2', 'tile'], ['other-2', 'bg'], ['other-cloth-2', 'cloth']]);
+  // Even my side in the shade is no lighter than the other one in the light, and the other way round in the dark.
+  pairs(1.8, [['me-2', 'other'], ['on-cloth-3', 'other-cloth']]);
 });
 it('beide dunklen Blöcke sind gleich', () => expect(darkAuto).toEqual(dark));

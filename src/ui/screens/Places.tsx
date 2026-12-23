@@ -14,6 +14,7 @@ import { go } from '../router';
 import { act, toast } from '../toast';
 
 const howOften = (n: number, of: number) => (of === 1 ? (n ? 'Im letzten Training' : 'Im letzten Training nicht') : n === 0 ? `Nie in ${of} Trainings` : `${n} von ${of} Trainings`);
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** The answer first: where it happens most. The rest in the order of the tiles. */
 export function Places() {
@@ -38,7 +39,7 @@ const List = ({ of, counts, focus }: { of: readonly SpotId[]; counts?: Counts; f
   <ul className="divide-y divide-line">
     {of.map((id) => (
       <li key={id}>
-        <button className="open-row [--ground:var(--bg)]" onClick={() => go(`position-${id}`)}>
+        <button className="open-row" onClick={() => go(`position-${id}`)}>
           <Figure at={id} className="w-[68px] shrink-0" />
           <span className="min-w-0 flex-1">
             <span className="flex flex-wrap items-center gap-x-2 font-bold">{spot(id).name}{id === focus && <FocusTag />}</span>
@@ -75,10 +76,10 @@ export function Place({ id }: { id: SpotId }) {
     <>
       <main>
         <Hero small at={id} left={<BackButton to="positionen" />} {...(isFocus ? { tag: <FocusTag>Dein Fokus</FocusTag> } : {})} name={<h1 className={bigName}>{s.name}</h1>}
-          {...(counts.of ? { line: `Festgehangen: ${howOften(counts.at.get(id) ?? 0, counts.of)}` } : {})} />
+          {...(counts.of ? { line: `Festgehangen: ${lower(howOften(counts.at.get(id) ?? 0, counts.of))}` } : {})} />
         {change && <p className="px-4 pt-5">Vor dem Fokus hingst du hier in {change.before[0]} von {change.before[1]} Trainings fest, seitdem in {change.since[0]} von {change.since[1]}.</p>}
         <Section title="Dein Plan"><Plan id={id} answers={answers} /></Section>
-        <Section title="So könnt ihr es üben"><p>{s.round.start} Du gewinnst {s.round.you}, der andere {s.round.other}. Dann von vorn.</p></Section>
+        <Section title="So könnt ihr es üben"><p>{s.round.start} Du gewinnst, {s.round.you}. Der andere gewinnt, {s.round.other}. Dann von vorn.</p></Section>
         {notes.length > 0 && (
           <Section title="Notizen">
             <ul className="divide-y divide-line">
@@ -147,8 +148,8 @@ function Plan({ id, answers }: { id: SpotId; answers: readonly Answer[] }) {
           <p className="text-sm text-muted">Vorschläge. Was dein Trainer zeigt, geht vor.</p>
           <ul className="divide-y divide-line">
             {ideas.map(([w, t]) => (
-              <li key={w} className="flex items-center gap-3 py-3">
-                <span className="min-w-0 flex-1">Wenn {w}, dann {t}.</span>
+              <li key={w} className="flex flex-wrap items-center gap-3 py-3">
+                <span className="min-w-0 flex-[1_1_10rem]">Wenn {w}, dann {t}.</span>
                 <button className="outline-btn shrink-0" aria-label={`Nehmen: Wenn ${w}`} onClick={() => act(saveAnswer({ spot: id, when: w, then: t }, new Date()), 'In deinen Plan übernommen')}>Nehmen</button>
               </li>
             ))}
@@ -157,7 +158,7 @@ function Plan({ id, answers }: { id: SpotId; answers: readonly Answer[] }) {
       )}
       {!more && ideas.length > 0 && <More onClick={() => setMore(true)}>Vorschläge</More>}
       {open === 'new' ? <Editor id={id} close={() => setOpen(null)} /> : (
-        <button className="mt-2 flex min-h-12 w-full items-center gap-2 rounded-[3px] border-[1.5px] border-dashed border-line-strong px-4 font-semibold" onClick={() => setOpen('new')}>
+        <button className="new-btn mt-2" onClick={() => setOpen('new')}>
           <Plus size={20} aria-hidden />Selbst schreiben
         </button>
       )}

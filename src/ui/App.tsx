@@ -2,6 +2,7 @@ import { Component, useEffect, type ReactNode } from 'react';
 import { APP_NAME } from '../config';
 import { isSpot } from '../core/spots';
 import { store, useData } from '../db/store';
+import { BeltScreen } from './screens/BeltScreen';
 import { Entry } from './screens/Entry';
 import { Home } from './screens/Home';
 import { Place, Places } from './screens/Places';
@@ -10,7 +11,7 @@ import { Trainings } from './screens/Trainings';
 import { go, useRoute } from './router';
 import { ToastHost } from './toast';
 
-const NAMES: Record<string, string> = { heute: 'Heute', eintragen: 'Training eintragen', positionen: 'Positionen', trainings: 'Trainings', einstellungen: 'Einstellungen' };
+const NAMES: Record<string, string> = { heute: 'Heute', eintragen: 'Training eintragen', positionen: 'Positionen', trainings: 'Trainings', guertel: 'Dein Gürtel', einstellungen: 'Einstellungen' };
 
 function Screen() {
   const data = useData();
@@ -20,6 +21,7 @@ function Screen() {
   if (route === 'eintragen') return <Entry key="new" />;
   if (route === 'positionen') return <Places />;
   if (route === 'trainings') return <Trainings />;
+  if (route === 'guertel') return <BeltScreen />;
   if (route === 'einstellungen') return <SettingsScreen />;
   const place = route.startsWith('position-') ? route.slice(9) : undefined;
   if (isSpot(place)) return <Place key={place} id={place} />;

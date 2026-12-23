@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { APP_NAME, DB_NAME, FORMAT } from '../config';
+import { BELT_COLORS, MAX_STRIPES } from './belt';
 import { SPOT_IDS, type SpotId } from './spots';
 import { isDay } from './time';
 import type { Data } from './types';
@@ -22,6 +23,7 @@ const schema = z.object({
       lastBackupAt: z.number().optional(),
       backupQuietUntil: z.number().optional(),
       draft: training.omit({ createdAt: true }).extend({ editing: z.literal(true).optional() }).optional(),
+      belt: z.object({ color: z.enum(BELT_COLORS), stripes: z.number().int().min(0).max(MAX_STRIPES), from: day.optional(), since: day.optional() }).optional(),
     })).max(1),
   }),
 });

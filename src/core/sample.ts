@@ -24,8 +24,8 @@ export function sampleData(now: Date, count = 37): Data {
     ['side-u', (i) => (i < 31 ? 0.62 : 0.5)], ['mount-u', (i) => (i < 17 ? 0.6 : i < 25 ? 0.4 : 0.15)], ['guard-u', (i) => (i < 9 ? 0.55 : 0.2)],
     ['guard-o', () => 0.34], ['back-u', () => 0.2], ['half-u', () => 0.24], ['stand', () => 0.14], ['turtle-u', () => 0.08], ['mount-o', () => 0.1],
   ];
-  const shown = ['Scherensweep', 'Kimura aus der geschlossenen Guard', 'Knieschnitt-Pass', 'Ellbogen-Knie-Flucht', 'Hüftwurf', 'Rücken halten mit Seatbelt', 'Kragenwürger aus der Mount', 'Armbar aus der Guard'];
-  const next = ['Früher den Rahmen bauen, nicht erst, wenn er liegt', 'Trainer fragen: Wohin mit dem unteren Arm?', 'Nicht flach auf dem Rücken liegen bleiben', 'Eine Runde langsam in Side Control starten', 'Griffe zuerst lösen', 'Beim Brücken über die Schulter, nicht gerade nach oben'];
+  const shown = ['Umdrehen aus der Guard', 'Kimura aus der Guard', 'Mit dem Knie an den Beinen vorbei', 'Befreiung aus der Mount', 'Hüftwurf', 'Rücken halten', 'Kragenwürger aus der Mount', 'Armhebel aus der Guard'];
+  const next = ['Unterarme früher dazwischen, nicht erst, wenn er liegt', 'Trainer fragen: Wohin mit dem unteren Arm?', 'Nicht flach auf dem Rücken liegen bleiben', 'Eine Runde langsam in Side Control starten', 'Griffe zuerst lösen', 'Beim Brücken über die Schulter, nicht gerade nach oben'];
   const trainings: Training[] = days.map((day, i) => {
     const f = plan.findIndex(([, from, to]) => i >= from && i < to);
     const r = rnd();
@@ -37,5 +37,5 @@ export function sampleData(now: Date, count = 37): Data {
     return t;
   });
   const answers = (['guard-u', 'mount-u', 'side-u'] as const).flatMap((s, i) => spot(s).ideas.map(([when, then], k) => ({ id: `a${i}${k}`, spot: s, when, then, createdAt: focuses[i]!.startedAt + k })));
-  return { trainings, focuses, answers, settings: [{ id: 'main', lastBackupAt: now.getTime() - 6 * 86_400_000 }] };
+  return { trainings, focuses, answers, settings: [{ id: 'main', lastBackupAt: now.getTime() - 6 * 86_400_000, belt: { color: 'white', stripes: 3, from: dayKey(new Date(now.getFullYear() - 1, now.getMonth() - 7, 3, 12)), since: days[Math.max(0, count - 13)]! } }] };
 }

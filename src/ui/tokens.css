@@ -1,6 +1,6 @@
 /*
  * „Gi“: blue cloth, white thread, black belt. Yellow means one thing only: the focus.
- * In every picture `me` is the strong figure and `other` the pale one.
+ * In every picture `me` is the strong figure and `other` the pale one, `-2` is the side in the shade.
  * Every pair is checked in __tests__/contrast.test.ts.
  */
 :root {
@@ -13,11 +13,15 @@
   --line: #d6d8de;
   --line-strong: #737b96;
   --me: #1d3279;
-  --other: #717ca0;
+  --me-2: #101f52;
+  --other: #7983a8;
+  --other-2: #5d6891;
   --cloth: #1d3279;
   --on-cloth: #ffffff;
   --on-cloth-2: #c9d2f5;
-  --other-cloth: #7f93dd;
+  --on-cloth-3: #ccd5f4;
+  --other-cloth: #8295df;
+  --other-cloth-2: #6075c5;
   --focus: #ffcb2e;
   --on-focus: #131c3d;
 }
@@ -32,11 +36,15 @@
     --line: #2b3566;
     --line-strong: #7d88b5;
     --me: #ffffff;
-    --other: #7583b8;
+    --me-2: #bcc6e6;
+    --other: #7e8cc0;
+    --other-2: #5d6ba3;
     --cloth: #243f9a;
     --on-cloth: #ffffff;
     --on-cloth-2: #d5dcf8;
-    --other-cloth: #91a4ea;
+    --on-cloth-3: #d8dff7;
+    --other-cloth: #8b9ee6;
+    --other-cloth-2: #6c80d0;
     --focus: #ffcb2e;
     --on-focus: #131c3d;
   }
@@ -51,11 +59,15 @@
   --line: #2b3566;
   --line-strong: #7d88b5;
   --me: #ffffff;
-  --other: #7583b8;
+  --me-2: #bcc6e6;
+  --other: #7e8cc0;
+  --other-2: #5d6ba3;
   --cloth: #243f9a;
   --on-cloth: #ffffff;
   --on-cloth-2: #d5dcf8;
-  --other-cloth: #91a4ea;
+  --on-cloth-3: #d8dff7;
+  --other-cloth: #8b9ee6;
+  --other-cloth-2: #6c80d0;
   --focus: #ffcb2e;
   --on-focus: #131c3d;
 }

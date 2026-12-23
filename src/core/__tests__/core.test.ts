@@ -133,7 +133,7 @@ describe('Sicherung', () => {
   const data = sampleData(now);
   it('kommt unverändert zurück, auch aus Tresor', () => {
     const own = writeBackup(data, now);
-    expect(readBackup(own)).toEqual({ ...data, settings: [{ id: 'main', lastBackupAt: now.getTime() }] });
+    expect(readBackup(own)).toEqual({ ...data, settings: [{ ...data.settings[0], lastBackupAt: now.getTime() }] });
     expect(readBackup(`{"format":"tresor-sicherung","version":1,"apps":{"bjj":${own}}}`)).toEqual(readBackup(own));
   });
   it('lehnt alles andere mit einem Satz ab', () => {

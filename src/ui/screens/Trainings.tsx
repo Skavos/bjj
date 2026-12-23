@@ -3,7 +3,10 @@ import { cloths, PER_CLOTH } from '../../core/cloth';
 import { spot } from '../../core/spots';
 import { monthName, shortDate, trainingDay } from '../../core/time';
 import type { Training } from '../../core/types';
-import { Cloth, Foot, Go, Header } from '../parts';
+import { Plus } from 'lucide-react';
+import { beltName } from '../../core/belt';
+import { settingsOf } from '../../db/store';
+import { BeltStrip, Cloth, Foot, Go, Header, sinceStripe } from '../parts';
 import { useNow, useTrainings } from '../hooks';
 import { go } from '../router';
 import { takeSewn } from '../sewn';
@@ -14,7 +17,8 @@ const FIRST = 100;
 const placesOf = (t: Training) => t.stuck.map((s) => spot(s).name.replace(',', '')).join(', ');
 
 export function Trainings() {
-  const { ordered } = useTrainings();
+  const { data, ordered } = useTrainings();
+  const belt = settingsOf(data).belt;
   const [sewn] = useState(takeSewn);
   const today = trainingDay(useNow());
   const [q, setQ] = useState('');
@@ -41,6 +45,19 @@ export function Trainings() {
         <Header title={ordered.length === 1 ? '1 Training' : `${ordered.length} Trainings`} />
         <Cloth lines={all.at(-1)!} sew={sewn} />
         <p className="px-4 pt-3 text-sm text-muted">Jedes Training ist eine Naht. Gelb: Fokus geklappt.</p>
+        <div className="px-4 pt-5">
+          {belt ? (
+            <button className="block w-full pt-0.5 text-left" onClick={() => go('guertel')}>
+              <BeltStrip belt={belt} />
+              <span className="open-row">
+                <span className="min-w-0 flex-1"><span className="block font-bold">{beltName(belt)}</span>{sinceStripe(ordered, belt) && <span className="block text-sm text-muted">{sinceStripe(ordered, belt)}</span>}</span>
+                <Go />
+              </span>
+            </button>
+          ) : (
+            <button className="new-btn" onClick={() => go('guertel')}><Plus size={20} aria-hidden />Gürtel und Streifen eintragen</button>
+          )}
+        </div>
         {done.length > 0 && (
           <ul className="grid grid-cols-2 gap-3 px-4 pt-5">
             {done.map((lines, i) => (
