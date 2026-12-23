@@ -1,0 +1,61 @@
+/*
+ * „Gi“: blue cloth, white thread, black belt. Yellow means one thing only: the focus.
+ * In every picture `me` is the strong figure and `other` the pale one.
+ * Every pair is checked in __tests__/contrast.test.ts.
+ */
+:root {
+  color-scheme: light;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --tile: #e9ebf2;
+  --ink: #131c3d;
+  --muted: #465070;
+  --line: #d6d8de;
+  --line-strong: #737b96;
+  --me: #1d3279;
+  --other: #717ca0;
+  --cloth: #1d3279;
+  --on-cloth: #ffffff;
+  --on-cloth-2: #c9d2f5;
+  --other-cloth: #7f93dd;
+  --focus: #ffcb2e;
+  --on-focus: #131c3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0b1024;
+    --surface: #161f45;
+    --tile: #1a234a;
+    --ink: #eef0f7;
+    --muted: #b3bad4;
+    --line: #2b3566;
+    --line-strong: #7d88b5;
+    --me: #ffffff;
+    --other: #7583b8;
+    --cloth: #243f9a;
+    --on-cloth: #ffffff;
+    --on-cloth-2: #d5dcf8;
+    --other-cloth: #91a4ea;
+    --focus: #ffcb2e;
+    --on-focus: #131c3d;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1024;
+  --surface: #161f45;
+  --tile: #1a234a;
+  --ink: #eef0f7;
+  --muted: #b3bad4;
+  --line: #2b3566;
+  --line-strong: #7d88b5;
+  --me: #ffffff;
+  --other: #7583b8;
+  --cloth: #243f9a;
+  --on-cloth: #ffffff;
+  --on-cloth-2: #d5dcf8;
+  --other-cloth: #91a4ea;
+  --focus: #ffcb2e;
+  --on-focus: #131c3d;
+}
