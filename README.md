@@ -1,6 +1,6 @@
 # BJJ
 
-Kurzes Trainingstagebuch für Brazilian Jiu-Jitsu, für **einen** Nutzer. Läuft als PWA komplett offline, die Daten liegen auf dem Handy. Soll sie einmal anders heißen, reicht `APP_NAME` in `src/config.ts`. Datenbank und Sicherung heißen immer `bjj`.
+Kurzes Trainingstagebuch für Brazilian Jiu-Jitsu, für **einen** Nutzer. Läuft als PWA komplett offline unter [skavos.github.io/bjj](https://skavos.github.io/bjj/), die Daten liegen auf dem Handy. Soll sie einmal anders heißen, reicht `APP_NAME` in `src/config.ts`. Datenbank und Sicherung heißen immer `bjj`.
 
 **Wozu:** Von Training zu Training geht verloren, woran man gerade arbeitet. Die App hält genau das fest: eine Position als Fokus, ein kleiner Plan dazu, und nach einigen Wochen sieht man, wo man immer wieder festhängt.
 
@@ -25,4 +25,11 @@ Veröffentlicht wird per GitHub Actions auf GitHub Pages (Settings, Pages, Sourc
 ## Zeichnungen
 `node scripts/figures.mjs` zeichnet alle Positionen neu nach `src/ui/drawings.ts`, `node scripts/icon.mjs` und `npm run icons` das App-Symbol. Die Haltungen stammen aus [GrappleMap](https://github.com/Eelis/GrappleMap), das seine Autoren als gemeinfrei veröffentlicht haben. Danke dafür. Nur der Fußhebel ist selbst gestellt.
 
-Mehr: [docs/DESIGN.md](docs/DESIGN.md) (Gestaltung), [docs/UX-TEST.md](docs/UX-TEST.md) (Prüfungen), [docs/GRUNDLAGEN.md](docs/GRUNDLAGEN.md) (Studien und Entscheidungen).
+## Dokumentation
+| Datei | Inhalt |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Regeln und Wünsche, verbindlich für jede Änderung. `CLAUDE.md` bindet sie nur ein. |
+| [docs/DESIGN.md](docs/DESIGN.md) | Gestaltung „Gi“, Bedeutung jedes Bausteins |
+| [docs/ENTSCHEIDUNGEN.md](docs/ENTSCHEIDUNGEN.md) | was entschieden und verworfen wurde |
+| [docs/GRUNDLAGEN.md](docs/GRUNDLAGEN.md) | Studien, was über Gürtel bekannt ist |
+| [docs/UX-TEST.md](docs/UX-TEST.md) | was geprüft ist und ein Test zum Selbermachen |

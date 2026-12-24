@@ -4,7 +4,7 @@ Geprüft am Rechner, mit Regeln, Messungen und einem ferngesteuerten Browser. **
 
 | Methode | Ergebnis |
 |---|---|
-| Kognitiver Walkthrough (jede Aufgabe mit fremdem Blick) | vier Hürden gefunden und behoben, siehe DESIGN.md, „Ausprobiert und verworfen“ |
+| Kognitiver Walkthrough (jede Aufgabe mit fremdem Blick) | vier Hürden gefunden und behoben, siehe [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md) |
 | Gleiches gleich, Verschiedenes verschieden (Skript tippt Elemente jeder Seite an und vergleicht Verhalten und Aussehen) | jedes Aussehen hat genau eine Bedeutung, kein Element ist tot |
 | Blinzeltest (Bildschirm stark unscharf) | Bild, Position und Hauptknopf bleiben erkennbar |
 | Auffälligkeit nach SEEV (Helligkeit und Farbe berechnet) | „Heute“: Position 43 %, Eintragen 16 %, Plan 15 %, Einstellungen 0,4 % |
