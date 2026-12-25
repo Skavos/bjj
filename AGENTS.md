@@ -58,7 +58,7 @@ Tabelle aller Bausteine in `docs/DESIGN.md`. Neue Elemente zuerst dort einordnen
 - Blauer Stoff, weißer Faden, schwarzer Gürtel. Der genähte Gürtel unten ist die eine Hauptaktion. Gelb ist nur der Fokus, nie Schmuck und nie Warnung.
 - Dela Gothic One nur für Positionen und Seitentitel, M PLUS 2 für alles andere.
 - Text ≥ 7:1, Umrisse ≥ 3:1 (Test). Tippziele ≥ 44 px, Schrift ≥ 13 px. Bedienbar bei 320 px Breite und 200 % Schrift.
-- Bewegung gibt es einmal: die neue Naht auf dem Stoff.
+- Bewegung gibt es zweimal: die neue Naht auf dem Stoff, und was der Finger trifft, gibt nach (`press.ts`). Kein Ton.
 
 ## Wörter
 - Namen der Stellungen wie auf der Matte und nie halb übersetzt: Half Guard, nicht „halbe Guard“. Alles andere in klarem Deutsch: „an den Beinen vorbei“, „umdrehen“, „abklopfen“ statt Pass, Sweep, Submission (Test).

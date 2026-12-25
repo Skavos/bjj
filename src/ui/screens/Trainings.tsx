@@ -19,7 +19,7 @@ const placesOf = (t: Training) => t.stuck.map((s) => spot(s).name.replace(',', '
 export function Trainings() {
   const { data, ordered } = useTrainings();
   const belt = settingsOf(data).belt;
-  const [sewn] = useState(takeSewn);
+  const [sewn] = useState(() => takeSewn('trainings'));
   const today = trainingDay(useNow());
   const [q, setQ] = useState('');
   const [everything, setEverything] = useState(false);
@@ -38,12 +38,13 @@ export function Trainings() {
     return { months: out, more: hits.length - some.length };
   }, [ordered, q, everything]);
   const done = all.slice(0, -1);
+  const at = ordered.findIndex((t) => t.id === sewn) - done.length * PER_CLOTH;
 
   return (
     <>
       <main>
         <Header title={ordered.length === 1 ? '1 Training' : `${ordered.length} Trainings`} />
-        <Cloth lines={all.at(-1)!} sew={sewn} />
+        <Cloth lines={all.at(-1)!} sew={at < 0 ? undefined : at} />
         <p className="px-4 pt-3 text-sm text-muted">Jedes Training ist eine Naht. Gelb: Fokus geklappt.</p>
         <div className="px-4 pt-5">
           {belt ? (

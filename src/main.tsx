@@ -4,12 +4,14 @@ import './ui/index.css';
 import { App } from './ui/App';
 import { startCloudSync } from './ui/cloudSync';
 import { DEMO } from './ui/env';
+import { setUpPress } from './ui/press';
 import { sampleData } from './core/sample';
 import { store } from './db/store';
 
 // Long press on the app icon, „Training eintragen“: turn the query into a page once.
 if (new URLSearchParams(location.search).get('neu') === 'training') history.replaceState(null, '', `${location.pathname}#eintragen`);
 
+setUpPress();
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
 
 void (async () => {

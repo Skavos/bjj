@@ -45,7 +45,11 @@ Aufmerksamkeit folgt Auffälligkeit (Salience), Aufwand (Effort), Erwartung (Exp
 
 ## Farbe und Bewegung
 Farben in `src/ui/tokens.css`, Kontraste per Test. Du und der andere unterscheiden sich in der Helligkeit, nicht nur im Farbton.
-Bewegung gibt es einmal: Die neue Naht wird gezogen, wenn man nach dem Eintragen „Trainings“ öffnet. Mit `prefers-reduced-motion` steht sie sofort da.
+Bewegung gibt es zweimal:
+- **Die neue Naht** läuft gleich nach dem Speichern quer über den Stoff auf „Heute“, gelb, wenn der Fokus geklappt hat, sonst weiß. Beim nächsten Öffnen von „Trainings“ wird sie an ihrem Platz gezogen. Rückgängig nimmt sie weg.
+- **Was der Finger trifft, gibt nach** wie Stoff: sofort flacher, in 0,14 s zurück (`press.ts`).
+
+Mit `prefers-reduced-motion` steht die Naht sofort da, und Knöpfe werden nur blasser.
 Der Stoff hat 46 Nähte, dann beginnt ein neuer. Es gibt keine Lücke für ein verpasstes Training. Eine Naht ist um einen Stich versetzt, wenn der Fokus vorkam, dadurch sieht jeder Stoff anders aus.
 
 Was ausprobiert und verworfen wurde, steht in [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md).

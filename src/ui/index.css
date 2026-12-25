@@ -94,10 +94,11 @@ summary::-webkit-details-marker {
   font-weight: 700;
   font-size: 1.0625rem;
   --seam: color-mix(in srgb, var(--bg) 42%, transparent);
-  --s: repeating-linear-gradient(90deg, var(--seam) 0 6px, transparent 6px 10px);
+  /* One stitch, repeated as a picture: Firefox breaks up a repeating gradient that is only 1.5 px high. */
+  --s: linear-gradient(90deg, var(--seam) 60%, transparent 60%);
   background-image: var(--s), var(--s), var(--s), var(--s);
-  background-repeat: no-repeat;
-  background-size: 100% 1.5px;
+  background-repeat: repeat-x;
+  background-size: 10px 1.5px;
   background-position:
     0 5px,
     0 9px,
@@ -234,6 +235,33 @@ summary::-webkit-details-marker {
   cursor: pointer;
 }
 
+/* Under the finger (press.ts): cloth gives way and springs back. It answers within a frame, only the way back takes time. */
+.belt,
+.outline-btn,
+.new-btn,
+.pick {
+  transition: scale 0.14s ease-out;
+}
+:is(.belt, .outline-btn, .new-btn, .pick)[data-down] {
+  scale: 0.985 0.93;
+  transition-duration: 0s;
+}
+:is(.outline-btn, .new-btn, .open-row)[data-down] {
+  background-color: var(--tile);
+}
+.pick[data-down]:not([aria-pressed='true']) {
+  background-color: var(--line);
+}
+[data-down]:not(.belt, .outline-btn, .new-btn, .pick, .open-row) {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.belt, .outline-btn, .new-btn, .pick)[data-down] {
+    scale: 1;
+    opacity: 0.75;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .sew-down {
     animation: sew-down 1.1s cubic-bezier(0.45, 0.05, 0.4, 1) 0.25s both;

@@ -83,7 +83,7 @@ export function Entry({ id }: { id?: string }) {
     if (!(await act(saveTraining(store.get(), live.current, new Date()), d.editing ? 'Geändert' : 'Eingetragen'))) return void (dirty.current = was);
     if (d.editing) return back('trainings');
     pending = undefined;
-    markSewn();
+    markSewn(live.current.id);
     go('heute', { replace: true });
   });
   const remove = once(async () => {

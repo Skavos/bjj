@@ -23,10 +23,10 @@ const Seam = ({ line }: { line: Line }) => (
   />
 );
 
-/** `sew`: the newest seam is drawn once, the first time it is seen. */
-export const Cloth = memo(function Cloth({ lines, sew = false }: { lines: readonly Line[]; sew?: boolean }) {
+/** `sew`: this seam is drawn while you look, once. */
+export const Cloth = memo(function Cloth({ lines, sew }: { lines: readonly Line[]; sew?: number | undefined }) {
   const gold = lines.filter((l) => l.gold).length;
-  const newest = sew ? lines.at(-1) : undefined;
+  const newest = sew === undefined ? undefined : lines[sew];
   const label = lines.length ? `Stoff mit ${lines.length} ${lines.length === 1 ? 'Naht' : 'Nähten'}${gold ? `, ${gold} davon gelb` : ''}` : 'Stoff, noch ohne Naht';
   return (
     <div className="relative bg-cloth">
@@ -37,7 +37,7 @@ export const Cloth = memo(function Cloth({ lines, sew = false }: { lines: readon
           </pattern>
         </defs>
         <rect width={W} height={H} fill="url(#chalk)" />
-        {(newest ? lines.slice(0, -1) : lines).map((l) => <Seam key={`${l.down}${l.at}`} line={l} />)}
+        {lines.filter((l) => l !== newest).map((l) => <Seam key={`${l.down}${l.at}`} line={l} />)}
       </svg>
       {newest && (
         <svg viewBox={`0 0 ${W} ${H}`} aria-hidden className={`absolute inset-0 block w-full ${newest.down ? 'sew-down' : 'sew-across'}`}>
@@ -68,8 +68,8 @@ export const FocusTag = ({ children = 'Fokus' }: { children?: ReactNode }) => (
 );
 
 /** The same head for „Heute“ and for a position: picture, name, one line. */
-export const Hero = ({ at, tag, name, line, left, right, small = false }: { at: SpotId; tag?: ReactNode; name: ReactNode; line?: ReactNode; left?: ReactNode; right?: ReactNode; small?: boolean }) => (
-  <div className="on-the-cloth px-4 pb-5 pt-[calc(12px+env(safe-area-inset-top))]">
+export const Hero = ({ at, tag, name, line, left, right, small = false, sewn }: { at: SpotId; /** A training just entered: its seam runs along the edge. */ sewn?: Training | undefined; tag?: ReactNode; name: ReactNode; line?: ReactNode; left?: ReactNode; right?: ReactNode; small?: boolean }) => (
+  <div className="on-the-cloth relative px-4 pb-5 pt-[calc(12px+env(safe-area-inset-top))]">
     <div className="flex min-h-12 items-center gap-1">
       {left}
       {tag}
@@ -78,6 +78,11 @@ export const Hero = ({ at, tag, name, line, left, right, small = false }: { at: 
     <Figure at={at} className={small ? 'w-[min(58vw,34vh,240px)]' : 'mt-1 w-[min(76vw,42vh,330px)]'} />
     <div className="mt-3">{name}</div>
     {line && <p className="mt-1 text-on-cloth-2">{line}</p>}
+    {sewn && (
+      <svg aria-hidden className="sew-across absolute inset-x-0 bottom-1.5 h-1.5 w-full">
+        <line x1="3" y1="3" x2="100%" y2="3" stroke={sewn.reached === 'worked' ? 'var(--focus)' : 'var(--on-cloth)'} strokeWidth="3.5" strokeLinecap="round" strokeDasharray="17 14" />
+      </svg>
+    )}
   </div>
 );
 export const bigName = 'patch-type text-[min(1.875rem,9.5vw)]';

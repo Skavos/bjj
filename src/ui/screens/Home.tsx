@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ChevronRight, Settings as Gear } from 'lucide-react';
 import { cloudCares } from '../../core/cloud';
 import { spot } from '../../core/spots';
@@ -11,6 +11,7 @@ import { useCloud } from '../cloudSync';
 import { bigName, FocusTag, Foot, Hero, IfThen, Section } from '../parts';
 import { useNow, useTrainings } from '../hooks';
 import { go } from '../router';
+import { takeSewn } from '../sewn';
 import { act } from '../toast';
 import { DEMO } from '../env';
 
@@ -18,6 +19,9 @@ import { DEMO } from '../env';
 export function Home() {
   const { data, ordered, focus } = useTrainings();
   const note = lastNote(ordered);
+  // Gone again if it is taken back.
+  const [id] = useState(() => takeSewn('heute'));
+  const sewn = ordered.find((t) => t.id === id);
   const gear = (
     <span className="-mr-2 flex">
       <CloudSign onOpen={() => go('einstellungen')} className="-mr-1" />
@@ -27,7 +31,7 @@ export function Home() {
   return (
     <>
       <main>
-        {focus ? <WithFocus focus={focus} ordered={ordered} gear={gear} /> : <NoFocus ordered={ordered} gear={gear} />}
+        {focus ? <WithFocus focus={focus} ordered={ordered} gear={gear} sewn={sewn} /> : <NoFocus ordered={ordered} gear={gear} sewn={sewn} />}
         {note && <Section title="Fürs nächste Mal"><p>{note.next}</p></Section>}
         <Hint />
         {DEMO && <p className="px-4 pt-8 text-sm text-muted">Prototyp mit erfundenen Trainings. Leer anfangen: Zahnrad oben.</p>}
@@ -38,7 +42,12 @@ export function Home() {
   );
 }
 
-function WithFocus({ focus, ordered, gear }: { focus: Focus; ordered: readonly Training[]; gear: ReactNode }) {
+interface Top {
+  ordered: readonly Training[];
+  gear: ReactNode;
+  sewn: Training | undefined;
+}
+function WithFocus({ focus, ordered, gear, sewn }: Top & { focus: Focus }) {
   const { data } = useTrainings();
   const s = focusStats(ordered, focus.id);
   const answers = answersAt(data, focus.spot);
@@ -46,7 +55,7 @@ function WithFocus({ focus, ordered, gear }: { focus: Focus; ordered: readonly T
   return (
     <>
       <Hero
-        at={focus.spot} tag={<FocusTag>Dein Fokus</FocusTag>} right={gear}
+        at={focus.spot} sewn={sewn} tag={<FocusTag>Dein Fokus</FocusTag>} right={gear}
         name={<h1><button onClick={open} className={`${bigName} flex min-h-11 w-full items-center justify-between gap-2 text-left`}>{spot(focus.spot).name}<ChevronRight size={24} aria-hidden className="shrink-0" /></button></h1>}
         line={s.n === 0 ? 'Ab dem nächsten Training' : `${s.worked ? `${s.worked}-mal geklappt in` : 'Seit'} ${s.n} ${s.n === 1 ? 'Training' : 'Trainings'}`}
       />
@@ -59,13 +68,13 @@ function WithFocus({ focus, ordered, gear }: { focus: Focus; ordered: readonly T
   );
 }
 
-function NoFocus({ ordered, gear }: { ordered: readonly Training[]; gear: ReactNode }) {
+function NoFocus({ ordered, gear, sewn }: Top) {
   const { data } = useTrainings();
   const s = suggestion(ordered);
   if (s) {
     return (
       <>
-        <Hero at={s.spot} right={gear} name={<h1 className={bigName}>{spot(s.spot).name}</h1>} line={`Am öftesten festgehangen: ${s.n} von ${s.of} Trainings`} />
+        <Hero at={s.spot} sewn={sewn} right={gear} name={<h1 className={bigName}>{spot(s.spot).name}</h1>} line={`Am öftesten festgehangen: ${s.n} von ${s.of} Trainings`} />
         <div className="grid gap-2 px-4 pt-5">
           <button className="outline-btn" onClick={() => act(startFocus(data, s.spot, new Date()), `Neuer Fokus: ${spot(s.spot).name}`)}>Als Fokus nehmen</button>
           <button className="outline-btn" onClick={() => go('positionen')}>Andere Position wählen</button>
@@ -75,7 +84,7 @@ function NoFocus({ ordered, gear }: { ordered: readonly Training[]; gear: ReactN
   }
   return (
     <>
-      <Hero at="guard-u" right={gear} name={<h1 className={bigName}>Woran willst du arbeiten?</h1>} />
+      <Hero at="guard-u" sewn={sewn} right={gear} name={<h1 className={bigName}>Woran willst du arbeiten?</h1>} />
       <div className="px-4 pt-5">
         <p>Such dir eine Position aus, in der du oft festhängst. Nach jedem Training trägst du kurz ein, wie es lief.</p>
         <button className="outline-btn mt-4 w-full" onClick={() => go('positionen')}>Position wählen</button>
